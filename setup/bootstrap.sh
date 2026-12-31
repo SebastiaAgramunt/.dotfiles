@@ -1,9 +1,8 @@
 #!/bin/bash
 
-set -e
+set -euo pipefail
 
 THIS_DIR=$(dirname "$(realpath "${BASH_SOURCE[0]}")")
-ROOT_DIR=$(dirname "${THIS_DIR}")
 source "${THIS_DIR}/utils.sh"
 
 # install system packages (uses sudo internally if not root).

@@ -1,2 +1,3 @@
 --ignore=.gitkeep
 --ignore=sources
+--ignore=scripts

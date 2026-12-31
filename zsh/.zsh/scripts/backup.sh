@@ -3,9 +3,6 @@
 export LC_CTYPE=C
 export LC_ALL=C
 
-THIS_DIR=$(dirname "$(realpath "$0")")
-ROOT_DIR=$(dirname ${THIS_DIR})
-
 # metadata
 DATE=$(date +%Y.%m.%d)
 BACKUP_DIRECTORY=${HOME}/Backups/${DATE}_backup
@@ -160,12 +157,14 @@ bitwarden_backup(){
     # https://bitwarden.com/blog/how-to-back-up-and-encrypt-your-bitwarden-vault-from-the-command-line/
     read -p "Bitwarden account email: " BW_ACCOUNT
     read -p "Master Password (hidden): " -s BW_PASS
-    export BW_SESSION=$(bw login $BW_ACCOUNT $BW_PASS --raw)
+    echo
+    export BW_PASS
+    export BW_SESSION=$(bw login "$BW_ACCOUNT" --passwordenv BW_PASS --raw)
 
     EXPORT_OUTPUT_BASE="bw_export_"
     TIMESTAMP=$(date "+%Y%m%d%H%M%S")
     ENC_OUTPUT_FILE=$BACKUP_DIRECTORY/$EXPORT_OUTPUT_BASE$TIMESTAMP.enc
-    bw --raw --session $BW_SESSION export --format json | openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -k $BW_PASS -out $ENC_OUTPUT_FILE
+    bw --raw --session "$BW_SESSION" export --format json | openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -pass env:BW_PASS -out "$ENC_OUTPUT_FILE"
 
     # to restore backup decrypt with
     # openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -d -nopad -in bw_export_20220822140328.enc -out bw_export.json
