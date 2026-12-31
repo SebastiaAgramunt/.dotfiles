@@ -72,11 +72,15 @@ stow --adopt zsh vim git tmux p10k
 source ~/.zshrc
 ```
 
-On first run, `p10k` will prompt you to configure the shell prompt. To reconfigure later:
+On first run, `p10k` will prompt you to configure the shell prompt, generating `p10k/.p10k.zsh`.
+This file is gitignored (not tracked) so each machine can keep its own prompt setup without
+getting overwritten by `git pull`. If you want a new configuration, run:
 
 ```bash
 p10k configure
 ```
+
+This overwrites `p10k/.p10k.zsh` with your new choices.
 
 ---
 
